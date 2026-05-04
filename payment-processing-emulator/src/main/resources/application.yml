@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: payment-processing-emulator
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payments
+    username: payments
+    password: payments
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  messaging:
+    exchange: payments.exchange
+    queue: payments.queue
+    routing-key: payments.process
+    dlq: payments.dlq
+    dlx: payments.dlx
+    dlq-routing-key: payments.dead
+  processing:
+    failure-modulo: 4
+    max-attempts: 3
+    backoff-delay-ms: 1000
+    backoff-multiplier: 2.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{correlationId}] %-5level %logger{36} - %msg%n"

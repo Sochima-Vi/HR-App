@@ -1,0 +1,26 @@
+# TODO - Payment Processing Emulator
+
+- [ ] Initialize Spring Boot project structure (Maven)
+- [ ] Add dependencies (Web, JPA, Validation, Actuator, PostgreSQL, AMQP, Retry, Lombok, Testcontainers)
+- [ ] Create Docker Compose for PostgreSQL + RabbitMQ
+- [ ] Configure `application.yml` profiles and DB/broker settings
+- [ ] Implement domain model:
+  - [ ] PaymentTransaction entity
+  - [ ] TransactionState enum (PENDING, FAILED, SUCCESS)
+  - [ ] Repository layer
+- [ ] Implement API layer:
+  - [ ] Create payment endpoint
+  - [ ] Get payment status endpoint
+- [ ] Implement service layer for transaction lifecycle
+- [ ] Implement asynchronous processing with RabbitMQ:
+  - [ ] Producer
+  - [ ] Consumer
+  - [ ] Retry mechanism
+  - [ ] Dead-letter queue routing
+- [ ] Add structured logging + correlation IDs
+- [ ] Add monitoring endpoints with Spring Actuator
+- [ ] Add global exception handling
+- [ ] Add database migration setup (Flyway)
+- [ ] Add Dockerfile for service
+- [ ] Add CI workflow (build + test)
+- [ ] Add README with run instructions and architecture notes
